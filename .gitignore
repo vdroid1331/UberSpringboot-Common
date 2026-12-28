@@ -4,3 +4,12 @@ build/
 .idea
 out/
 .DS_Store
+*.iml
+bin/
+.vscode/
+
+### Local files ###
+*.log
+.env
+.env.*
+!.env.example
