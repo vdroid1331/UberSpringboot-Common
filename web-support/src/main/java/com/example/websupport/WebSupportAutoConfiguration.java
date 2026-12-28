@@ -13,7 +13,7 @@ public class WebSupportAutoConfiguration {
     }
 
     @Bean
-    ServiceClients serviceClients(LoadBalancerClient loadBalancer) {
-        return new ServiceClients(loadBalancer);
+    ServiceClients serviceClients(LoadBalancerClient loadBalancer, ServiceTokenSource tokens) {
+        return new ServiceClients(loadBalancer, tokens);
     }
 }

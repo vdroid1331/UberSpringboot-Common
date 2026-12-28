@@ -33,13 +33,15 @@ public class ServiceClients {
     private static final Duration PAUSE = Duration.ofMillis(200);
 
     private final LoadBalancerClient loadBalancer;
+    private final ServiceTokenSource tokens;
     private final HttpClient httpClient = HttpClient.newBuilder()
             .version(HttpClient.Version.HTTP_1_1)
             .connectTimeout(Duration.ofSeconds(2))
             .build();
 
-    public ServiceClients(LoadBalancerClient loadBalancer) {
+    public ServiceClients(LoadBalancerClient loadBalancer, ServiceTokenSource tokens) {
         this.loadBalancer = loadBalancer;
+        this.tokens = tokens;
     }
 
     public <T> T create(Class<T> api, String service) {
@@ -48,6 +50,10 @@ public class ServiceClients {
         RestClient restClient = RestClient.builder()
                 .baseUrl("http://" + service)
                 .requestFactory(requestFactory)
+                .requestInterceptor((request, body, execution) -> {
+                    request.getHeaders().setBearerAuth(tokens.token());
+                    return execution.execute(request, body);
+                })
                 .requestInterceptor(new LoadBalancerInterceptor(loadBalancer))
                 .build();
         T client = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient)).build().createClient(api);
