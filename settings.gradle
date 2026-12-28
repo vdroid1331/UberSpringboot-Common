@@ -1,0 +1,2 @@
+rootProject.name = 'UberCommon'
+include 'contracts', 'web-support'

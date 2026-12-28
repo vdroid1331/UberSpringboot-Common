@@ -1,0 +1,32 @@
+subprojects {
+    apply plugin: 'java-library'
+
+    group = 'com.example'
+    version = '1.0.0-SNAPSHOT'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        api platform('org.springframework.boot:spring-boot-dependencies:4.2.1')
+        api platform('org.springframework.cloud:spring-cloud-dependencies:2026.0.1')
+
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs << '-parameters'
+    }
+
+    tasks.named('test') {
+        useJUnitPlatform()
+    }
+}
