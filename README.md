@@ -4,7 +4,7 @@ Code shared by the services. Clone it next to them: each service's `settings.gra
 so nothing has to be published.
 
 - `contracts`: request, response and event records, and the names and cookies of the three web apps (`App`).
-  No JPA entities and no logic.
+  No JPA entities. The only logic is `BookingStatus.canBecome`, the rules for which ride status can follow which.
 - `web-support`, which every service except the gateway and Eureka uses:
   - Security: every request needs a token, checked with auth's public keys. A service opens a path only by
     declaring a `PublicPaths` bean. Roles become `ROLE_X`, permissions keep their name (`ride:view`).

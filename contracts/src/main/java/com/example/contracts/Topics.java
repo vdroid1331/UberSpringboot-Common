@@ -16,6 +16,10 @@ public final class Topics {
     public static final String RIDE_DECLINED = "ride.declined";
     public static final String RIDE_STATUS = "ride.status";
 
+    public static final String PAYMENT_REQUESTED = "payment.requested";
+    public static final String PAYMENT_STATUS = "payment.status";
+    public static final String RATING_CHANGED = "rating.changed";
+
     /** Added to a topic's name for messages that could not be handled. */
     public static final String DEAD_LETTER = ".dlt";
 

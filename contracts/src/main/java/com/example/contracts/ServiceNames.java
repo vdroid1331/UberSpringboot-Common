@@ -4,6 +4,7 @@ package com.example.contracts;
 public final class ServiceNames {
 
     public static final String BOOKING = "UberBookingService";
+    public static final String LOCATION = "LocationService";
     public static final String ENTITY = "UberEntityService";
 
     private ServiceNames() {

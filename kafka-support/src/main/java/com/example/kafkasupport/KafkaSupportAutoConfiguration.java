@@ -74,7 +74,8 @@ public class KafkaSupportAutoConfiguration {
     @Bean
     KafkaAdmin.NewTopics topics() {
         Stream<NewTopic> kept = Stream.of(Topics.USER_REGISTERED, Topics.DRIVER_PROFILE, Topics.RIDE_REQUESTED, Topics.RIDE_CANDIDATES,
-                Topics.RIDE_OFFERS, Topics.RIDE_ACCEPTED, Topics.RIDE_DECLINED, Topics.RIDE_STATUS)
+                Topics.RIDE_OFFERS, Topics.RIDE_ACCEPTED, Topics.RIDE_DECLINED, Topics.RIDE_STATUS,
+                        Topics.PAYMENT_REQUESTED, Topics.PAYMENT_STATUS, Topics.RATING_CHANGED)
                 .flatMap(name -> Stream.of(name, name + Topics.DEAD_LETTER))
                 .map(name -> TopicBuilder.name(name).partitions(PARTITIONS).build());
         // Old positions are worthless

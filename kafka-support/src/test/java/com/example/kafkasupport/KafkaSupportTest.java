@@ -18,7 +18,7 @@ class KafkaSupportTest {
 
     @Test
     void eventsSurviveTheTripThroughJson() {
-        RideOffersChanged offer = RideOffersChanged.open(1L, List.of(2L), new GeoPoint(28.6, 77.2), Instant.now());
+        RideOffersChanged offer = RideOffersChanged.open(1L, List.of(2L), new GeoPoint(28.6, 77.2), new GeoPoint(28.7, 77.3), 25000L, Instant.now());
         assertThat(json.readValue(json.writeValueAsString(offer), RideOffersChanged.class)).isEqualTo(offer);
         assertThat(json.writeValueAsString(offer)).contains("\"type\":\"ride.offers\"", "\"version\":1", "\"occurredAt\":\"20").doesNotContain("\"key\"");
     }
