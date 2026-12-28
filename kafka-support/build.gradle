@@ -1,0 +1,9 @@
+dependencies {
+    api project(':contracts')
+    api 'org.springframework.boot:spring-boot-starter-kafka'
+    api 'org.springframework.boot:spring-boot-starter-jackson'
+    // Only services with a database get the outbox and inbox
+    compileOnly 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-jdbc'
+}

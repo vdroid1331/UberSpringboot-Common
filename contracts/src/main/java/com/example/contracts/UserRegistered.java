@@ -1,8 +1,14 @@
 package com.example.contracts;
 
-import java.time.Instant;
+/** A new rider or driver account. */
+public record UserRegistered(EventMeta meta, Long userId, App app, String name, String phoneNumber) implements Event {
 
-public record UserRegistered(String eventId, Instant occurredAt, Long userId, App app, String name, String phoneNumber) {
+    public static UserRegistered of(Long userId, App app, String name, String phoneNumber) {
+        return new UserRegistered(EventMeta.of(Topics.USER_REGISTERED), userId, app, name, phoneNumber);
+    }
 
-    public static final String TOPIC = "user.registered";
+    @Override
+    public String key() {
+        return userId.toString();
+    }
 }

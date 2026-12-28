@@ -1,2 +1,2 @@
 rootProject.name = 'UberCommon'
-include 'contracts', 'web-support'
+include 'contracts', 'web-support', 'kafka-support'

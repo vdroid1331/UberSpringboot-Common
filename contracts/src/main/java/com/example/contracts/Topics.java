@@ -1,0 +1,24 @@
+package com.example.contracts;
+
+/** Kafka topics. Messages about the same ride or driver share a key, so they stay in order. */
+public final class Topics {
+
+    public static final String USER_REGISTERED = "user.registered";
+    public static final String DRIVER_PROFILE = "driver.profile";
+    /** Positions as drivers send them. */
+    public static final String DRIVER_POSITION = "driver.position";
+    /** Positions of drivers on a ride, for their rider. */
+    public static final String DRIVER_LOCATION = "driver.location";
+    public static final String RIDE_REQUESTED = "ride.requested";
+    public static final String RIDE_CANDIDATES = "ride.candidates";
+    public static final String RIDE_OFFERS = "ride.offers";
+    public static final String RIDE_ACCEPTED = "ride.accepted";
+    public static final String RIDE_DECLINED = "ride.declined";
+    public static final String RIDE_STATUS = "ride.status";
+
+    /** Added to a topic's name for messages that could not be handled. */
+    public static final String DEAD_LETTER = ".dlt";
+
+    private Topics() {
+    }
+}
