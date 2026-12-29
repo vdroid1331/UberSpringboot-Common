@@ -4,13 +4,15 @@ Code shared by the services. Clone it next to them: each service's `settings.gra
 so nothing has to be published.
 
 - `contracts`: request, response and event records, and the names and cookies of the three web apps (`App`).
-  No JPA entities. The only logic is `BookingStatus.canBecome`, the rules for which ride status can follow which.
+  No JPA entities. The only logic is `BookingStatus.canBecome`, the rules for which ride status can follow which,
+  and `CurrencyCode`, how each currency is rounded and where its day begins.
 - `web-support`, which every service except the gateway and Eureka uses:
   - Security: every request needs a token, checked with auth's public keys. A service opens a path only by
     declaring a `PublicPaths` bean. Roles become `ROLE_X`, permissions keep their name (`ride:view`).
   - `Caller`: who is calling, from the token.
   - `ServiceClients`: calls other services through Eureka with a service token, timeouts, retries and a circuit breaker.
-  - One error format (`ProblemDetail`).
+  - One error format (`ProblemDetail`), in English, Hindi or Arabic by `Accept-Language`. The English text in the code is the key:
+    each service adds `errors_hi.properties` and `errors_ar.properties`, and a missing text is shown in English.
   - `Caller.requireSecondFactor()`: for refunds, role changes and exports. Without a recent authenticator code the
     answer is 403 with `code: SECOND_FACTOR_NEEDED`.
   - `TableRequest`, `TableQuery` and `Csv`: search, sorting, pages and CSV files for staff. Only listed columns can be sorted.

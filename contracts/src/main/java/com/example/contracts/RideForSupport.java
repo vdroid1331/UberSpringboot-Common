@@ -8,10 +8,15 @@ import java.time.Instant;
  *
  * @param fare how the fare was calculated
  */
-public record RideForSupport(Long bookingId, BookingStatus status, Instant createdAt, Instant startedAt, Instant endedAt, CarType carType, String city,
+public record RideForSupport(Long bookingId, BookingStatus status, Instant createdAt, Instant startedAt, Instant endedAt, ServiceType service, CarType carType, String city,
                              Long farePaise, Fare fare, Long cancellationFeePaise, String cancelReason, PaymentMethod paymentMethod, PaymentStatus paymentStatus,
-                             long refundedPaise) {
+                             long refundedPaise, CurrencyCode currency) {
 
-    public record Fare(long meters, long seconds, long basePaise, long distancePaise, long timePaise, long adjustmentPaise) {
+    public RideForSupport {
+        currency = CurrencyCode.orFirst(currency);
+    }
+
+    public record Fare(long meters, long seconds, long basePaise, long distancePaise, long timePaise, long surgePaise, long feesPaise, long extraPaise, long discountPaise,
+                       long adjustmentPaise) {
     }
 }

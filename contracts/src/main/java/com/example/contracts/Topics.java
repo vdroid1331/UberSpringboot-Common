@@ -15,6 +15,13 @@ public final class Topics {
     public static final String RIDE_ACCEPTED = "ride.accepted";
     public static final String RIDE_DECLINED = "ride.declined";
     public static final String RIDE_STATUS = "ride.status";
+    /** Anything else about a ride that the apps show. */
+    public static final String RIDE_UPDATED = "ride.updated";
+    /** Where a driver goes next, and with whom. */
+    public static final String DRIVER_TRIP = "driver.trip";
+    /** What riders and drivers write to each other. */
+    public static final String RIDE_CHAT = "ride.chat";
+    public static final String BUSINESS_CHANGED = "business.changed";
 
     public static final String PAYMENT_REQUESTED = "payment.requested";
     public static final String PAYMENT_STATUS = "payment.status";
