@@ -19,6 +19,9 @@ public final class Topics {
     public static final String PAYMENT_REQUESTED = "payment.requested";
     public static final String PAYMENT_STATUS = "payment.status";
     public static final String RATING_CHANGED = "rating.changed";
+    public static final String ACCOUNT_STATUS = "account.status";
+    /** What staff did, for the audit log. */
+    public static final String ADMIN_ACTION = "admin.action";
 
     /** Added to a topic's name for messages that could not be handled. */
     public static final String DEAD_LETTER = ".dlt";

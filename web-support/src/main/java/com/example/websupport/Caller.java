@@ -19,6 +19,13 @@ public record Caller(Authentication authentication) {
         return userId != null && userId.toString().equals(authentication.getName());
     }
 
+    /** For refunds, role changes and exports: a stolen, still open session is not enough for them. */
+    public void requireSecondFactor() {
+        if (!has(ResourceServerAutoConfiguration.SECOND_FACTOR)) {
+            throw new SecondFactorNeededException();
+        }
+    }
+
     /** A role such as {@code ROLE_SERVICE} or a permission such as {@code ride:view}. */
     public boolean has(String authority) {
         return authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).anyMatch(authority::equals);

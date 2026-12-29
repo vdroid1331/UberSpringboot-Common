@@ -43,6 +43,14 @@ public class ApiErrors extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "You do not have access to this.");
     }
 
+    /** The admin app asks for the code when it sees this value, then repeats the request. */
+    @ExceptionHandler
+    ProblemDetail secondFactorNeeded(SecondFactorNeededException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Enter a code from your authenticator app first.");
+        problem.setProperty("code", "SECOND_FACTOR_NEEDED");
+        return problem;
+    }
+
     @ExceptionHandler
     ProblemDetail unexpected(Exception ex) {
         log.error("Unexpected error", ex);

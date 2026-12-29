@@ -22,6 +22,8 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -37,6 +39,12 @@ import java.util.List;
 public class ResourceServerAutoConfiguration {
 
     public static final String ISSUER = "uber-auth";
+    /** The authority of someone who entered a second factor in the last ten minutes. */
+    public static final String SECOND_FACTOR = "SECOND_FACTOR";
+    /** The claim with the time they did, in seconds. */
+    public static final String SECOND_FACTOR_AT = "second_factor_at";
+
+    private static final Duration SECOND_FACTOR_LIFE = Duration.ofMinutes(10);
 
     @Bean
     SecurityFilterChain apiSecurity(HttpSecurity http, ObjectProvider<PublicPaths> publicPaths) throws Exception {
@@ -87,6 +95,9 @@ public class ResourceServerAutoConfiguration {
         List<GrantedAuthority> result = new ArrayList<>();
         claim(jwt, "roles").forEach(role -> result.add(new SimpleGrantedAuthority("ROLE_" + role)));
         claim(jwt, "permissions").forEach(permission -> result.add(new SimpleGrantedAuthority(permission)));
+        if (jwt.getClaim(SECOND_FACTOR_AT) instanceof Number at && Instant.ofEpochSecond(at.longValue()).plus(SECOND_FACTOR_LIFE).isAfter(Instant.now())) {
+            result.add(new SimpleGrantedAuthority(SECOND_FACTOR));
+        }
         return result;
     }
 

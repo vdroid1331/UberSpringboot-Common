@@ -14,6 +14,7 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
 import java.net.ConnectException;
 import java.net.http.HttpClient;
@@ -45,6 +46,9 @@ public class ServiceClients {
     }
 
     public <T> T create(Class<T> api, String service) {
+        if (!Modifier.isPublic(api.getModifiers())) {
+            throw new IllegalArgumentException(api.getName() + " has to be public");
+        }
         JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
         requestFactory.setReadTimeout(Duration.ofSeconds(5));
         RestClient restClient = RestClient.builder()

@@ -75,7 +75,8 @@ public class KafkaSupportAutoConfiguration {
     KafkaAdmin.NewTopics topics() {
         Stream<NewTopic> kept = Stream.of(Topics.USER_REGISTERED, Topics.DRIVER_PROFILE, Topics.RIDE_REQUESTED, Topics.RIDE_CANDIDATES,
                 Topics.RIDE_OFFERS, Topics.RIDE_ACCEPTED, Topics.RIDE_DECLINED, Topics.RIDE_STATUS,
-                        Topics.PAYMENT_REQUESTED, Topics.PAYMENT_STATUS, Topics.RATING_CHANGED)
+                        Topics.PAYMENT_REQUESTED, Topics.PAYMENT_STATUS, Topics.RATING_CHANGED,
+                        Topics.ACCOUNT_STATUS, Topics.ADMIN_ACTION)
                 .flatMap(name -> Stream.of(name, name + Topics.DEAD_LETTER))
                 .map(name -> TopicBuilder.name(name).partitions(PARTITIONS).build());
         // Old positions are worthless
@@ -93,6 +94,11 @@ public class KafkaSupportAutoConfiguration {
         Outbox outbox(JdbcClient db, EventSender sender, JsonMapper json, PlatformTransactionManager transactions,
                       @Value("${outbox.relay:true}") boolean relay) {
             return new Outbox(db, sender, json, transactions, relay);
+        }
+
+        @Bean
+        AuditLog auditLog(Outbox outbox) {
+            return new AuditLog(outbox);
         }
 
         @Bean
