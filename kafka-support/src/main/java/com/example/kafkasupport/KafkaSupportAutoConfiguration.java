@@ -79,8 +79,8 @@ public class KafkaSupportAutoConfiguration {
                         Topics.ACCOUNT_STATUS, Topics.ADMIN_ACTION)
                 .flatMap(name -> Stream.of(name, name + Topics.DEAD_LETTER))
                 .map(name -> TopicBuilder.name(name).partitions(PARTITIONS).build());
-        // Old positions are worthless
-        Stream<NewTopic> shortLived = Stream.of(Topics.DRIVER_POSITION, Topics.DRIVER_POSITION + Topics.DEAD_LETTER, Topics.DRIVER_LOCATION)
+        // Old positions are worthless, and chats should not stay in Kafka
+        Stream<NewTopic> shortLived = Stream.of(Topics.DRIVER_POSITION, Topics.DRIVER_POSITION + Topics.DEAD_LETTER, Topics.DRIVER_LOCATION, Topics.SUPPORT_CHAT)
                 .map(name -> TopicBuilder.name(name).partitions(PARTITIONS).config("retention.ms", "600000").build());
         return new KafkaAdmin.NewTopics(Stream.concat(kept, shortLived).toArray(NewTopic[]::new));
     }

@@ -25,6 +25,8 @@ so nothing has to be published.
   - Creates the topics, turns messages into event records for `@KafkaListener` methods, and retries. A message that
     still fails goes to the topic's `.dlt` topic. While the database or Kafka is down it waits instead.
 
+Short-lived topics (live positions and chat texts) are kept for 10 minutes.
+
 Every event has `meta` with `eventId`, `type`, `version` and `occurredAt`. Topic names are in `Topics`.
 
 Services need `SERVICE_SECRET` (shared by all) and `AUTH_URL` (default `http://localhost:7475`).

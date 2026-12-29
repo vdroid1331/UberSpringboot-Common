@@ -20,6 +20,8 @@ public final class Topics {
     public static final String PAYMENT_STATUS = "payment.status";
     public static final String RATING_CHANGED = "rating.changed";
     public static final String ACCOUNT_STATUS = "account.status";
+    /** Messages and unfinished answers of support chats, for the person who is chatting. */
+    public static final String SUPPORT_CHAT = "support.chat";
     /** What staff did, for the audit log. */
     public static final String ADMIN_ACTION = "admin.action";
 
